@@ -665,14 +665,14 @@ g.
 Este diagrama muestra las 4 capas del sistema, el cliente consume la API, el Gateway centraliza seguridad y routing,
 los 4 modulos REST ejecutan la logica y la persistencia dual (SQL + MongoBD)
 
-[Diagrama de componentes general](docs/images/componentesgeneral.png)
+[Diagrama de componentes general](docs/images/compogeneral.png)
 
 #### Diagrama de componentes especifico
 
 Aqui se ve el detalle de cada modulo con stack Controller, Service y Repository, mas las dependencias cruzadas
 (el carrito valida stock en Products, la orden lee el carrito, etc) y los componetes transversales de seguridad y pagos.
 
-[Diagrama de componentes especifico](docs/images/componentesespecifico.png)
+[Diagrama de componentes especifico](docs/images/compoespecifico.png)
 
 #### Diagrama de clases
 
@@ -764,10 +764,13 @@ Obligatorio: sin CORS el navegador bloquea todas las peticiones cross-origin aun
 
 Todo el parcial teorico me todo al menos 3 horas
 
+#### Secretos que se deben configurar en github para ci-cd
 
-
+SONAR_HOST_URL  URL de tu servidor SonarQube
+SONAR_TOKEN   Token generado en SonarQube
+AZURE_CREDENTIALS    JSON de credenciales de Azure (ver abajo)
  
-
+Para poder disparar pipeline correctamente se tiene que crear una rama por cada funcionalidad e irla subiendo para que sea procesada
 
 
 
