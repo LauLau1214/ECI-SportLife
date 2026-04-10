@@ -665,10 +665,14 @@ g.
 Este diagrama muestra las 4 capas del sistema, el cliente consume la API, el Gateway centraliza seguridad y routing,
 los 4 modulos REST ejecutan la logica y la persistencia dual (SQL + MongoBD)
 
+[Diagrama de componentes general](docs/images/componentesgeneral.png)
+
 #### Diagrama de componentes especifico
 
 Aqui se ve el detalle de cada modulo con stack Controller, Service y Repository, mas las dependencias cruzadas
 (el carrito valida stock en Products, la orden lee el carrito, etc) y los componetes transversales de seguridad y pagos.
+
+[Diagrama de componentes especifico](docs/images/componentesespecifico.png)
 
 #### Diagrama de clases
 
@@ -680,11 +684,17 @@ Repository Pattern (Spring Data): abstrae el acceso a datos SQL y MongoDB con in
 Este diagram tiene los 4 modelos principales cons sus atributos y tipod, las relaciones entre ellos, y los 4 parametros de diseño que debes justificar
 en el parcial
 
+[Diagrama de clases](docs/images/diagramclases.png)
+
 #### Modelos relacional y no relacional
 
 Cart: se modela como documento embebido porque el carrito es una unidad atómica leída y escrita junta
 product_catalog: copia desnormalizada para búsqueda full-text rápida y filtros por categoría sin JOINs
 Los datos maestros (stock, precio) persisten también en SQL y se sincronizan en cada operación de compra
+
+[Modelo relacional](docs/images/relacional.png)
+
+[Modelo no relacional](docs/images/modelonorelacional.png)
 
 ### Parte 7
 
@@ -692,6 +702,8 @@ La respuesta correcta es JWT (JSON Web Tokens) + Spring Security, complementado 
 El flujo es el usuario hace login, el servidor valida credenciales, emite un JWT firmado, el cliente lo envía en cada request como Authorization: Bearer <token>, un filtro (JwtAuthFilter) lo valida antes de llegar al controller.
 
 Es stateless (no guarda sesión en el servidor), escala horizontalmente, el token tiene expiración configurable, y el payload puede contener el rol del usuario para autorización
+
+[Seguridad](docs/images/parte7seguridad.png)
 
 ### Parte 8
 
